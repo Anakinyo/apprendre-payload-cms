@@ -206,6 +206,9 @@ un autre port avec `pnpm start --port 3002`, puis ouvrir cette autre adresse.
 La veille ou l'arrêt du portable rend l'application indisponible.
 Les sauvegardes restent manuelles et une copie sur un support distinct reste
 nécessaire. Le lanceur ne crée pas de sauvegarde en arrière-plan.
+Le [chapitre 10](./10-sauvegardes-et-architecture-hors-ligne.md#copie-chiffrée-à-distance)
+explique comment déposer une archive chiffrée en ligne après le travail hors
+connexion et la récupérer depuis un autre ordinateur.
 
 ## 8. Tester le parcours
 

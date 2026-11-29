@@ -48,6 +48,8 @@ factures. Ne pas utiliser les vrais compteurs pour apprendre le parcours.
 - [ ] Exécuter `pnpm backup:local` depuis le dossier de l'application.
 - [ ] Vérifier le dossier produit avec `pnpm backup:verify "CHEMIN_DU_DOSSIER"`.
 - [ ] Copier la sauvegarde sur un autre support et vérifier cette copie.
+- [ ] Déposer une [archive chiffrée](./10-sauvegardes-et-architecture-hors-ligne.md#copie-chiffrée-à-distance)
+      dans le dossier privé, la télécharger et vérifier le dossier extrait.
 - [ ] Suivre la procédure de restauration du cours dans un dossier séparé,
       serveur arrêté ; ne jamais écraser le dossier utilisé au quotidien.
 - [ ] Vérifier données, pièces et PDF après restauration, pas seulement le démarrage.

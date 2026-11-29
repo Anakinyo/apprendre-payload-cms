@@ -9,9 +9,10 @@ un hébergeur ou de migrer la base.
 
 **Implémenté dans ce chapitre :** sauvegarde locale de SQLite et des médias,
 manifeste d'empreintes, vérification indépendante et tests.
-**Prévu, pas encore implémenté :** interface installable, stockage hors ligne,
-synchronisation et gestion des conflits. L'admin actuel nécessite toujours
-un serveur joignable. Aucun compte cloud n'est nécessaire pour cet épisode.
+**Prévu, pas encore implémenté :** interface installable, stockage hors ligne
+sur téléphone, synchronisation et gestion des conflits. L'admin actuel
+nécessite un serveur joignable. Un compte de stockage en ligne est facultatif
+pour l'exercice de copie chiffrée.
 
 Sur l'ordinateur qui exécute déjà Payload et SQLite localement, les opérations
 locales ne nécessitent pas Internet. Le besoin nouveau concerne surtout un
@@ -177,6 +178,51 @@ Les mises à jour du schéma et les versions de code doivent rester compatibles
 avec la sauvegarde. Conserver la référence du commit utilisé, séparément du
 manifeste de données. Ne pas lancer une ancienne application sur une base
 migrée sans examiner cette compatibilité.
+
+### Copie chiffrée à distance
+
+Sur le portable qui héberge l'application, on peut travailler et créer une
+sauvegarde sans Internet. Le transfert à distance se fait dès que la connexion
+revient. Garder le projet, la base active et les médias hors des dossiers
+synchronisés. Le dossier distant reçoit uniquement des archives terminées.
+
+Choisir un espace privé sur un compte auquel l'entreprise gardera accès si
+le portable est perdu. Google Drive inclut 15 Go partagés avec Gmail et Google
+Photos. OneDrive propose 5 Go de stockage en ligne avec un compte gratuit.
+Vérifier l'espace réellement disponible et la taille d'une archive avant de
+choisir combien de versions conserver. [Quota Google Drive](https://support.google.com/drive/answer/9312312?hl=fr),
+[offre OneDrive](https://www.microsoft.com/fr-fr/microsoft-365/onedrive/online-cloud-storage).
+
+1. Créer et vérifier la sauvegarde comme ci-dessus. Si le serveur a été lancé
+   par double-clic, fermer le navigateur laisse le serveur ouvert. Pour
+   arrêter simplement le serveur, redémarrer Windows et faire la sauvegarde
+   avant de rouvrir l'application.
+2. Avec 7-Zip, faire un clic droit sur le dossier vérifié `local-DATE-UUID` et
+   choisir **7-Zip → Ajouter à l'archive**. Sous Windows 11, le menu peut être
+   dans **Afficher plus d'options**. Choisir le format **7z**, le chiffrement
+   **AES-256** et cocher **Chiffrer les noms de fichiers**. Saisir une phrase
+   secrète unique et créer l'archive dans un dossier local. [Site de 7-Zip](https://www.7-zip.org/).
+3. Garder la phrase secrète dans un gestionnaire de mots de passe accessible
+   depuis un autre appareil. Conserver aussi, séparément et en lieu sûr, les
+   informations de configuration utiles à la restauration. La sauvegarde ne
+   contient ni `.env` ni les identifiants SMTP.
+4. Garder le dossier vérifié en local. Dès que possible, déposer l'archive
+   datée dans le dossier privé Drive ou OneDrive, puis vérifier sa présence
+   depuis la version web. Si le client de synchronisation est déjà configuré,
+   copier l'archive terminée dans son dossier dédié et attendre la fin du
+   transfert. [Aide Drive pour ordinateur](https://support.google.com/drive/answer/10838124?hl=fr-FR),
+   [état de synchronisation OneDrive](https://support.microsoft.com/en-us/onedrive/what-do-the-onedrive-icons-mean).
+5. Télécharger une archive depuis l'espace distant sur un autre ordinateur,
+   l'extraire avec la phrase secrète et lancer `pnpm backup:verify` sur le
+   dossier extrait. Suivre ensuite la procédure de récupération ci-dessus
+   dans une installation séparée et vérifier une fiche, un PDF et un média.
+
+Garder plusieurs archives datées. Comme point de départ, faire une copie à
+la fin de chaque journée travaillée et vérifier que le dépôt distant est
+terminé. En cas de perte du portable, la date de la dernière archive
+effectivement transférée indique jusqu'où on peut reprendre. Avant de
+basculer sur un autre ordinateur, désigner celui qui devient le poste
+principal. Une restauration remet les données à la date de la sauvegarde.
 
 ## 7. Concevoir le futur mode hors ligne
 
