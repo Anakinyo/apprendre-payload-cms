@@ -22,16 +22,39 @@ ne pas deplacer le fichier seul : il utilise le dossier `scripts` du projet.
 
 ## Premiere preparation et mises a jour
 
-Une personne technique prepare l'installation selon les chapitres du cours,
-puis lance `pnpm build` dans le dossier du projet. Le lanceur utilise cette
-version compilee, sans recompiler a chaque ouverture.
+Sur un nouveau poste Windows, installer Git, Node.js et pnpm, puis cloner le
+dépôt applicatif dans la session Windows qui l’utilisera. Pour un dépôt privé,
+ce compte Git doit disposer d'un accès en lecture. Le premier clone permet
+de vérifier que l'accès fonctionne. Le lanceur n'installe aucun de ces outils.
 
-Apres une modification du code : arreter le serveur de cette application,
-effectuer les sauvegardes et migrations requises par le chapitre concerne,
-relancer `pnpm build`, puis utiliser le lanceur. Ne pas lancer les tests navigateur
-ou une compilation pendant que la version quotidienne fonctionne : ils partagent
-le dossier `.next`. Pour un arret simple sans commande, redemarrer Windows avant
-les operations de maintenance, puis ne pas ouvrir le lanceur avant leur fin.
+Dans le dossier cloné, préparer la configuration locale et installer les
+dépendances.
+
+```powershell
+pnpm install --frozen-lockfile
+Copy-Item .env.example .env
+```
+
+Dans `.env`, remplacer le secret fourni en exemple. Sur une installation neuve,
+lancer `pnpm dev`, ouvrir `http://127.0.0.1:3000/admin` et créer le premier
+compte. Cette étape initialise aussi le schéma SQLite. Arrêter avec **Ctrl+C**,
+exécuter `pnpm build`, puis double-cliquer sur **Lancer application.cmd**.
+Pour transférer des données existantes, suivre la procédure du
+[chapitre 11](11-espace-de-travail-local.md) avant de démarrer sur le nouveau poste.
+
+Pour une mise à jour courante, enregistrer son travail et ouvrir **Détails de
+l’application → Mettre à jour**. L’application vérifie la branche suivie,
+sauvegarde les données et prépare la nouvelle version dans un dossier séparé.
+Le navigateur affiche le résultat après le redémarrage. Internet est nécessaire
+à cette opération. Le bouton est réservé à la version lancée par le raccourci
+Windows.
+
+Lorsqu’une version demande une migration, arrêter le serveur, effectuer les
+sauvegardes et suivre le chapitre correspondant. Refaire `pnpm build` et, s'il
+existe, supprimer uniquement `.local-launcher/release.txt` avant de relancer.
+Ce fichier indiquait quelle compilation utiliser. Pour arrêter le serveur sans
+commande, redémarrer Windows et attendre la fin de la maintenance avant de
+rouvrir le lanceur.
 
 ## Comment le lanceur fonctionne
 
@@ -58,6 +81,8 @@ securite d'entreprise peut interdire leur execution.
 - Port occupe : fermer l'ancien serveur lance dans un terminal, ou redemarrer
   Windows. Le lanceur n'arrete jamais arbitrairement une autre application.
 - Serveur en erreur : lire `.local-launcher/server-error.log` et `server.log`.
+- Mise à jour en erreur : lire le message affiché dans la page, puis consulter
+  `.local-launcher/update.log` pour le détail technique.
 
 Un echec laisse la fenetre ouverte pour lire le message. Le lanceur ne reinstalle
 rien, n'effectue aucune migration et ne change ni les comptes ni les donnees.
