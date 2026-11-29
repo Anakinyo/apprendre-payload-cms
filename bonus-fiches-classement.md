@@ -62,9 +62,15 @@ Le suivi de mission affiche les fiches par ordre, par pages de 25. Dans
 l’administration, le formulaire d’une mission affiche également les 25
 premières fiches rattachées lorsque l’inventaire existe. Le lien sous le
 tableau ouvre le suivi avec toutes les pages et l’impression des étiquettes.
-Chaque numéro de fiche ouvre son formulaire. Les colonnes Type et Dates
-prennent peu de place pour laisser la largeur à la description. Sur téléphone,
-faire défiler le tableau horizontalement.
+Chaque numéro de fiche ouvre son formulaire. Le tableau affiche dans l’ordre
+le numéro, le type de classement, la série, la sous-série, la description,
+les dates de début et de fin, puis le type de document. Les en-têtes peuvent
+passer sur plusieurs lignes pour laisser plus de place à la description.
+Sur téléphone, faire défiler le tableau horizontalement.
+
+Dans **Administration → Fiches de classement**, la liste globale utilise
+aussi des colonnes plus étroites pour les numéros, le plan et les années.
+Payload continue de gérer le tri, les filtres et le choix des colonnes.
 
 ### Enchainer les dossiers
 
