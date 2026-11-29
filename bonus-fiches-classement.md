@@ -9,20 +9,20 @@ elimination, independamment des journees de travail.
 - Mission : une mission compatible deja creee.
 - Numero de fiche : automatique si laisse vide a la creation, modifiable ensuite.
 - Numero d'ordre : independant du numero de fiche ; initialise avec celui-ci si vide.
-- Type de classement : W ou Cadre 1926.
-- Description du contenu du dossier.
-- Annee extreme de debut et annee extreme de fin.
+- Type de classement : W ou 1926.
 - Série et sous-série, toutes deux obligatoires.
-- Support de conservation.
+- Description.
+- Type de document, choisi dans le vocabulaire de la collection `storage-supports`.
+- Date de début et date de fin, à saisir au format AAAA.
 
-Les dates extremes restent exprimees en annees. Les libelles W et Cadre 1926
+Les dates extrêmes restent exprimées en années. Les libellés W et 1926
 sont des choix de saisie : ils ne generent pas de cote reglementaire, ne
 prechargent pas un cadre officiel et ne valident pas le classement a la place
 de la personne qui realise la mission.
 
 ## Préparer les séries et sous-séries
 
-Depuis l’espace de travail, ouvrir **Administration**, puis **Classement → Séries et sous-séries**. Choisir W ou Cadre 1926, saisir le nom du terme et laisser la série parente vide pour créer une série. Pour créer une sous-série, choisir sa série parente dans le même plan.
+Depuis l’espace de travail, ouvrir **Administration**, puis **Classement → Séries et sous-séries**. Choisir W ou 1926, saisir le nom du terme et laisser la série parente vide pour créer une série. Pour créer une sous-série, choisir sa série parente dans le même plan.
 
 Par exemple, on peut créer « Affaires générales » puis « Police administrative » dans le plan Cadre 1926. Les termes sont à renseigner selon le plan utilisé pour la mission.
 
@@ -30,7 +30,7 @@ Dans une fiche, le type de classement détermine les séries proposées. La sér
 
 En création comme en modification d’un terme, **Enregistrer** revient à la liste. **Enregistrer et créer un nouvel élément** sauvegarde la saisie puis ouvre un formulaire vide. Les supports de conservation et les types de documents proposent les mêmes actions grâce au composant Payload `VocabularySaveButtons`.
 
-La liste affiche séparément les plans W et Cadre 1926. Cliquer sur le nom d’un terme pour le modifier. Les sous-séries sont en retrait sous leur série parente. **Vue tableau** ouvre la liste habituelle de Payload, avec ses filtres et actions de gestion. **Vue hiérarchique** revient à l’arborescence.
+La liste affiche séparément les plans W et 1926. Cliquer sur le nom d’un terme pour le modifier. Les sous-séries sont en retrait sous leur série parente. **Vue tableau** ouvre la liste habituelle de Payload, avec ses filtres et actions de gestion. **Vue hiérarchique** revient à l’arborescence.
 
 ## Un compteur propre a chaque mission
 
@@ -58,8 +58,13 @@ ne peut pas etre deplacee vers une autre mission dans ce premier jet.
 Ouvrir une mission de classement, puis « Nouvelle fiche » dans la section
 « Fiches de classement ». La mission est deja choisie dans l'ecran de saisie
 en chaine. Renseigner les champs puis cliquer sur « Enregistrer et continuer ».
-La page de mission affiche les fiches par ordre,
-avec une pagination de 25 fiches. Chaque lien permet de rouvrir la fiche.
+Le suivi de mission affiche les fiches par ordre, par pages de 25. Dans
+l’administration, le formulaire d’une mission affiche également les 25
+premières fiches rattachées lorsque l’inventaire existe. Le lien sous le
+tableau ouvre le suivi avec toutes les pages et l’impression des étiquettes.
+Chaque numéro de fiche ouvre son formulaire. Les colonnes Type et Dates
+prennent peu de place pour laisser la largeur à la description. Sur téléphone,
+faire défiler le tableau horizontalement.
 
 ### Enchainer les dossiers
 
@@ -99,6 +104,12 @@ Dans le formulaire de l’administration, le sélecteur **Mission** permet de ch
    utilisateur contourne les controles du navigateur.
 4. Uniquement apres une reponse reussie, copier l'etat, remplacer le numero
    par celui retourne + 1 et vider les deux annees. Une erreur laisse l'etat intact.
+
+Le champ Payload de type `ui` `classificationInventory` permet d'afficher
+l'inventaire dans le formulaire de mission. Il réutilise le même tableau que
+le suivi de mission. La requête sélectionne les fiches par identifiant de
+mission, avec les droits de la personne connectée. Après avoir référencé le
+composant dans la collection `Missions`, lancer `pnpm generate:importmap`.
 
 Pour verifier ce parcours seul, executer `pnpm test:e2e --grep "chains records"`.
 Le scenario cree deux fiches dans la base de test, controle les annees vides,
