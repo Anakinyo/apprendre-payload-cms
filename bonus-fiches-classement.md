@@ -70,7 +70,9 @@ Sur téléphone, faire défiler le tableau horizontalement.
 
 Dans **Administration → Fiches de classement**, la liste globale utilise
 aussi des colonnes plus étroites pour les numéros, le plan et les années.
-Payload continue de gérer le tri, les filtres et le choix des colonnes.
+Les libellés des en-têtes vont à la ligne entre les mots. Les flèches de tri
+se trouvent sous chaque libellé. Payload continue de gérer le tri, les filtres
+et le choix des colonnes.
 
 ### Enchainer les dossiers
 
