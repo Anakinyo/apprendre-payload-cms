@@ -212,8 +212,10 @@ pnpm upgrade:classification-codes "C:\exemples\Guide 1926.docx"
 ```
 
 Dans le guide d’exercice, écrire par exemple « Série X – Fonds exemple »
-puis « Sous-Série 2X – Dossiers publics ». Une série peut être suivie
-directement de la suivante. Seuls ces en-têtes alimentent le vocabulaire.
+puis « Sous-Série 2X – Dossiers publics ». L’en-tête « Sous-Série X –
+Registres divers » crée une sous-série rattachée à X avec un code propre
+vide à la création. Une série peut être suivie directement de la suivante.
+Seuls ces en-têtes alimentent le vocabulaire.
 Les puces et les conseils de classement restent dans le document. L’import
 se déroule dans une transaction, réutilise les termes de même libellé et
 préserve leurs identifiants. Un conflit de code annule l’import.
