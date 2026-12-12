@@ -59,7 +59,7 @@ Ouvrir une mission de classement, puis « Nouvelle fiche » dans la section
 « Fiches de classement ». La mission est deja choisie dans l'ecran de saisie
 en chaine. Renseigner les champs puis cliquer sur « Enregistrer et continuer ».
 Le suivi de mission affiche les fiches par ordre, par pages de 25. Dans
-l’administration, le formulaire d’une mission affiche également les 25
+l’administration, le haut du formulaire d’une mission affiche les 25
 premières fiches rattachées lorsque l’inventaire existe. Le lien sous le
 tableau ouvre le suivi avec toutes les pages et l’impression des étiquettes.
 Chaque numéro de fiche ouvre son formulaire. Le tableau affiche dans l’ordre
@@ -67,6 +67,11 @@ le numéro, le type de classement, la série, la sous-série, la description,
 les dates de début et de fin, puis le type de document. Les en-têtes peuvent
 passer sur plusieurs lignes pour laisser plus de place à la description.
 Sur téléphone, faire défiler le tableau horizontalement.
+
+Le menu **Colonnes** permet d’afficher, de masquer et de déplacer les
+colonnes de l’inventaire. Le navigateur mémorise ce choix pour les missions.
+Les colonnes **Client** et **Mission** ouvrent directement les fiches liées,
+y compris lorsqu’elles sont sélectionnées dans la liste globale.
 
 **Réordonner les fiches** classe tout l’inventaire de la mission par codes
 de série et de sous-série, puis par description, type de document et dates.
