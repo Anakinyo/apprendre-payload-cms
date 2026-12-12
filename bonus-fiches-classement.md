@@ -13,7 +13,7 @@ elimination, independamment des journees de travail.
 - Série obligatoire et sous-série facultative.
 - Description.
 - Type de document, choisi dans le vocabulaire de la collection `storage-supports`.
-- Date de début et date de fin, à saisir au format AAAA.
+- Date de début et date de fin, à saisir au format AAAA si elles sont connues.
 
 Les dates extrêmes restent exprimées en années. Les libellés W et 1926
 sont des choix de saisie : ils ne generent pas de cote reglementaire, ne
@@ -68,6 +68,15 @@ les dates de début et de fin, puis le type de document. Les en-têtes peuvent
 passer sur plusieurs lignes pour laisser plus de place à la description.
 Sur téléphone, faire défiler le tableau horizontalement.
 
+**Réordonner les fiches** classe tout l’inventaire de la mission par codes
+de série et de sous-série, puis par description, type de document et dates.
+Le numéro de fiche identifie le dossier. Le numéro d’ordre correspond à
+sa position dans l’inventaire. La référence calculée apparaît sous le
+numéro de fiche et le compteur repart à 1 pour chaque série ou sous-série.
+Par exemple, deux dossiers de la sous-série fictive 2X donnent `2X1` et
+`2X2`. Relancer le réordonnancement après des ajouts ou des modifications
+pour recalculer les références.
+
 Dans **Administration → Fiches de classement**, la liste globale utilise
 aussi des colonnes plus étroites pour les numéros, le plan et les années.
 Les libellés des en-têtes vont à la ligne entre les mots. Les flèches de tri
@@ -78,9 +87,11 @@ et le choix des colonnes.
 
 Apres confirmation du serveur, le formulaire prepare la fiche suivante :
 numero enregistre + 1, memes selections, description et numero d'ordre,
-mais annees extremes de debut et de fin vides et obligatoires. Le curseur
-revient sur l'annee de debut. Aucune nouvelle fiche n'est enregistree sans
-une nouvelle saisie des deux annees et une action sur le bouton.
+mais dates de début et de fin vides. Le curseur revient sur la date de
+début. La date de début peut être saisie seule. Si une date de fin est
+indiquée, elle doit être égale ou postérieure à la date de début. La case
+**Sans date** vide et grise les champs, et l’inventaire et les étiquettes
+affichent **SD** pour une fiche sans date.
 
 Une erreur conserve tous les champs. Le bouton est bloque pendant l'envoi ;
 le serveur refuse un numero deja utilise. Si la connexion est interrompue
@@ -93,9 +104,12 @@ Le formulaire classique de l'administration reste disponible pour creer une
 fiche ponctuelle et corriger une fiche existante. La saisie en chaine reutilise
 la meme API et les memes validations, sans modifier la base de donnees.
 
-Dans l’administration, **Enregistrer** sauvegarde la fiche et revient à la liste des fiches. **Enregistrer et créer une nouvelle fiche** reprend la mission, le type de classement, la série et la sous-série après la sauvegarde. Le numéro de fiche et le numéro d’ordre augmentent chacun de 1 à partir des valeurs enregistrées. La description, les deux années et le support restent à saisir.
+Dans l’administration, **Enregistrer** sauvegarde la fiche et revient à la liste des fiches. **Enregistrer et créer une nouvelle fiche** reprend la mission, le type de classement, la série et la sous-série après la sauvegarde. Le numéro de fiche et le numéro d’ordre augmentent chacun de 1 à partir des valeurs enregistrées. Saisir la description, le support et les dates disponibles.
 
-Si un champ obligatoire manque, la fiche reste ouverte. Le serveur renvoie une `ValidationError` Payload avec le chemin et le message de chaque champ concerné. L’administration affiche ces messages en français à côté des champs signalés.
+Si un champ obligatoire manque ou si les dates sont incohérentes, la fiche
+reste ouverte. Le serveur valide les dates aussi pour les requêtes API.
+L’administration et la saisie en chaîne gardent le message visible jusqu’à
+la prochaine tentative d’enregistrement.
 
 Dans le formulaire de l’administration, le sélecteur **Mission** permet de chercher par nom de client. Les choix affichent le client en premier, suivi de la date et de l’intitulé de la mission. Par exemple, « Mairie du Moulin · 12/03/2026 · Classement des délibérations ». Le nom affiché se met à jour si le client est renommé.
 
@@ -168,6 +182,7 @@ pnpm upgrade:classification
 pnpm upgrade:classification-hierarchy
 pnpm upgrade:classification-schemes
 pnpm upgrade:classification-codes
+pnpm upgrade:classification-dates
 pnpm upgrade:mission-labels
 pnpm generate:types
 pnpm generate:importmap
