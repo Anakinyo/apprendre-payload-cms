@@ -11,6 +11,9 @@ Il ne remplace pas le premier chapitre : Node.js, les dependances, le fichier
 3. Attendre l'ouverture du navigateur, puis se connecter avec son compte habituel.
 
 Le serveur reste en arriere-plan. Fermer le navigateur ne l'arrete pas.
+Pour l’arrêter, enregistrer son travail puis choisir **Arrêter l’application**
+dans **Détails de l’application**, ou double-cliquer sur
+**Arreter application.cmd**. **Lancer application.cmd** permet de le rouvrir.
 Un nouveau double-clic reutilise le serveur demarre par ce lanceur, sans creer
 une seconde instance. Apres un redemarrage de Windows, relancer le fichier.
 L'application reste accessible seulement sur cet ordinateur, a
@@ -45,16 +48,16 @@ Pour transférer des données existantes, suivre la procédure du
 Pour une mise à jour courante, enregistrer son travail et ouvrir **Détails de
 l’application → Mettre à jour**. L’application vérifie la branche suivie,
 sauvegarde les données et prépare la nouvelle version dans un dossier séparé.
-Le navigateur affiche le résultat après le redémarrage. Internet est nécessaire
+La page se recharge après le redémarrage et affiche la version installée.
+Internet est nécessaire
 à cette opération. Le bouton est réservé à la version lancée par le raccourci
 Windows.
 
 Lorsqu’une version demande une migration, arrêter le serveur, effectuer les
 sauvegardes et suivre le chapitre correspondant. Refaire `pnpm build` et, s'il
 existe, supprimer uniquement `.local-launcher/release.txt` avant de relancer.
-Ce fichier indiquait quelle compilation utiliser. Pour arrêter le serveur sans
-commande, redémarrer Windows et attendre la fin de la maintenance avant de
-rouvrir le lanceur.
+Ce fichier indiquait quelle compilation utiliser. Le bouton d’arrêt ou le
+fichier **Arreter application.cmd** permet de faire cette maintenance.
 
 ## Comment le lanceur fonctionne
 
@@ -78,8 +81,8 @@ securite d'entreprise peut interdire leur execution.
 
 - Node.js introuvable : suivre le bonus d'installation du premier chapitre.
 - Installation incomplete : verifier `.env`, les dependances et `pnpm build`.
-- Port occupe : fermer l'ancien serveur lance dans un terminal, ou redemarrer
-  Windows. Le lanceur n'arrete jamais arbitrairement une autre application.
+- Port occupé : utiliser **Arreter application.cmd** pour le serveur du
+  projet, ou **Ctrl+C** si ce serveur a été lancé dans un terminal.
 - Serveur en erreur : lire `.local-launcher/server-error.log` et `server.log`.
 - Mise à jour en erreur : lire le message affiché dans la page, puis consulter
   `.local-launcher/update.log` pour le détail technique.
