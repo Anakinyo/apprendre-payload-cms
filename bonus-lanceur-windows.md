@@ -45,9 +45,16 @@ exécuter `pnpm build`, puis double-cliquer sur **Lancer application.cmd**.
 Pour transférer des données existantes, suivre la procédure du
 [chapitre 11](11-espace-de-travail-local.md) avant de démarrer sur le nouveau poste.
 
-Pour une mise à jour courante, enregistrer son travail et ouvrir **Détails de
-l’application → Mettre à jour**. L’application vérifie la branche suivie,
-sauvegarde les données et prépare la nouvelle version dans un dossier séparé.
+Dans **Détails de l’application**, renseigner **Dossier de sauvegarde** avec
+le chemin complet d’un dossier existant en dehors du projet. Pour utiliser
+un dossier synchronisé par Google Drive ou OneDrive, copier son chemin depuis
+l’Explorateur Windows. Le chemin est enregistré sur ce poste.
+
+Pour une mise à jour courante, enregistrer son travail puis cliquer sur
+**Mettre à jour**. L’application vérifie la branche suivie. Si une nouvelle
+version est disponible, elle sauvegarde la base et les pièces jointes dans
+le dossier configuré, vérifie la copie et prépare la nouvelle version.
+L’absence de dossier ou l’échec de la sauvegarde bloque la mise à jour.
 La page se recharge après le redémarrage et affiche la version installée.
 Internet est nécessaire
 à cette opération. Le bouton est réservé à la version lancée par le raccourci
