@@ -10,7 +10,7 @@ elimination, independamment des journees de travail.
 - Numero de fiche : automatique si laisse vide a la creation, modifiable ensuite.
 - Numero d'ordre : independant du numero de fiche ; initialise avec celui-ci si vide.
 - Type de classement : W ou 1926.
-- Série et sous-série, toutes deux obligatoires.
+- Série obligatoire et sous-série facultative.
 - Description.
 - Type de document, choisi dans le vocabulaire de la collection `storage-supports`.
 - Date de début et date de fin, à saisir au format AAAA.
@@ -22,7 +22,7 @@ de la personne qui realise la mission.
 
 ## Préparer les séries et sous-séries
 
-Depuis l’espace de travail, ouvrir **Administration**, puis **Classement → Séries et sous-séries**. Choisir W ou 1926, saisir le nom du terme et laisser la série parente vide pour créer une série. Pour créer une sous-série, choisir sa série parente dans le même plan.
+Depuis l’espace de travail, ouvrir **Administration**, puis **Classement → Séries et sous-séries**. Choisir W ou 1926, saisir le code si disponible et le libellé, puis laisser la série parente vide pour créer une série. Pour créer une sous-série, choisir sa série parente dans le même plan. Une série « X - Fonds exemple » et une sous-série « 2 - Dossiers publics » donnent le code `2X` sur l’étiquette. Les libellés complets restent dans le back-office.
 
 Par exemple, on peut créer « Affaires générales » puis « Police administrative » dans le plan Cadre 1926. Les termes sont à renseigner selon le plan utilisé pour la mission.
 
@@ -167,6 +167,7 @@ Sur une installation existante, arreter le serveur puis executer :
 pnpm upgrade:classification
 pnpm upgrade:classification-hierarchy
 pnpm upgrade:classification-schemes
+pnpm upgrade:classification-codes
 pnpm upgrade:mission-labels
 pnpm generate:types
 pnpm generate:importmap
@@ -182,5 +183,25 @@ etre relancee sans remettre a 1 les compteurs deja modifies. Sur une installatio
 neuve, Payload cree directement le schema.
 
 La migration de la hiérarchie met à niveau les anciennes installations. Celle des plans sauvegarde la base, rattache les termes existants à W et copie dans Cadre 1926 les séries et sous-séries déjà utilisées par des fiches de ce plan. Les anciens niveaux 3 et 4 restent consultables sur les fiches concernées.
+
+Pour charger un plan 1926 depuis un guide Word, fournir son chemin à la
+commande de mise à niveau après avoir arrêté l’application.
+
+```powershell
+pnpm upgrade:classification-codes "C:\exemples\Guide 1926.docx"
+```
+
+Dans le guide d’exercice, écrire par exemple « Série X – Fonds exemple »
+puis « Sous-Série 2X – Dossiers publics ». Une série peut être suivie
+directement de la suivante. Seuls ces en-têtes alimentent le vocabulaire.
+Les puces et les conseils de classement restent dans le document. L’import
+se déroule dans une transaction, réutilise les termes de même libellé et
+préserve leurs identifiants. Un conflit de code annule l’import.
+
+Dans Payload, le champ calculé `displayLabel` sert de titre dans les
+sélecteurs. Le code est unique par plan et par parent. Les étiquettes
+lisent les codes des termes, ce qui économise de la place sur le PDF.
+Le bouton de mise à jour Windows signale cette évolution de schéma.
+Appliquer la commande ci-dessus et recompiler avant de relancer.
 
 Les tests vérifient les deux plans, le refus d’un troisième niveau, la conservation des données pendant la migration et les deux destinations après la création d’un terme. Pour les parcours navigateur, exécuter `pnpm test:e2e --grep "classification record|chains records"`.
