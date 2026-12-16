@@ -52,19 +52,19 @@ l’Explorateur Windows. Le chemin est enregistré sur ce poste.
 
 Pour une mise à jour courante, enregistrer son travail puis cliquer sur
 **Mettre à jour**. L’application vérifie la branche suivie. Si une nouvelle
-version est disponible, elle sauvegarde la base et les pièces jointes dans
-le dossier configuré, vérifie la copie et prépare la nouvelle version.
+version est disponible, elle prépare la compilation, arrête le serveur et
+vérifie la sauvegarde de la base et des pièces jointes dans le dossier configuré.
+Elle applique ensuite les migrations SQLite avant de relancer le serveur.
 L’absence de dossier ou l’échec de la sauvegarde bloque la mise à jour.
 La page se recharge après le redémarrage et affiche la version installée.
 Internet est nécessaire
 à cette opération. Le bouton est réservé à la version lancée par le raccourci
 Windows.
 
-Lorsqu’une version demande une migration, arrêter le serveur, effectuer les
-sauvegardes et suivre le chapitre correspondant. Refaire `pnpm build` et, s'il
-existe, supprimer uniquement `.local-launcher/release.txt` avant de relancer.
-Ce fichier indiquait quelle compilation utiliser. Le bouton d’arrêt ou le
-fichier **Arreter application.cmd** permet de faire cette maintenance.
+Pour passer d’un ancien lanceur au lanceur avec migrations, exécuter une
+fois `git pull --ff-only` dans le projet, puis cliquer sur **Mettre à jour**.
+En cas d’erreur pendant la migration, SQLite annule la transaction et le
+lanceur remet en service la compilation précédente.
 
 ## Comment le lanceur fonctionne
 
