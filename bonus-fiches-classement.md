@@ -12,7 +12,7 @@ elimination, independamment des journees de travail.
 - Type de classement : W ou 1926.
 - Série obligatoire et sous-série facultative.
 - Description.
-- Type de document, choisi dans le vocabulaire de la collection `storage-supports`.
+- Objet facultatif, choisi dans les entrées rattachées à la série ou à la sous-série sélectionnée.
 - Date de début et date de fin, à saisir au format AAAA si elles sont connues.
 
 Les dates extrêmes restent exprimées en années. Les libellés W et 1926
@@ -28,7 +28,7 @@ Par exemple, on peut créer « Affaires générales » puis « Police administra
 
 Dans une fiche, le type de classement détermine les séries proposées. La série détermine les sous-séries proposées. Le serveur vérifie aussi cette cohérence lorsque la fiche est créée via l’API. Un même nom peut exister dans les deux plans.
 
-En création comme en modification d’un terme, **Enregistrer** revient à la liste. **Enregistrer et créer un nouvel élément** sauvegarde la saisie puis ouvre un formulaire vide. Les supports de conservation et les types de documents proposent les mêmes actions grâce au composant Payload `VocabularySaveButtons`.
+En création comme en modification d’un terme, **Enregistrer** revient à la liste. **Enregistrer et créer un nouvel élément** sauvegarde la saisie puis ouvre un formulaire vide. Les objets de classement proposent les mêmes actions grâce au composant Payload `VocabularySaveButtons`.
 
 La liste affiche séparément les plans W et 1926. Cliquer sur le nom d’un terme pour le modifier. Les sous-séries sont en retrait sous leur série parente. **Vue tableau** ouvre la liste habituelle de Payload, avec ses filtres et actions de gestion. **Vue hiérarchique** revient à l’arborescence.
 
@@ -63,8 +63,8 @@ l’administration, le haut du formulaire d’une mission affiche les 25
 premières fiches rattachées lorsque l’inventaire existe. Le lien sous le
 tableau ouvre le suivi avec toutes les pages et l’impression des étiquettes.
 Chaque numéro de fiche ouvre son formulaire. Le tableau affiche dans l’ordre
-le numéro, le type de classement, la série, la sous-série, la description,
-les dates de début et de fin, puis le type de document. Les en-têtes peuvent
+le numéro, le type de classement, la série, la sous-série, l’objet, la
+description et les dates de début et de fin. Les en-têtes peuvent
 passer sur plusieurs lignes pour laisser plus de place à la description.
 Sur téléphone, faire défiler le tableau horizontalement.
 
@@ -74,7 +74,9 @@ Les colonnes **Client** et **Mission** ouvrent directement les fiches liées,
 y compris lorsqu’elles sont sélectionnées dans la liste globale.
 
 **Réordonner les fiches** classe tout l’inventaire de la mission par codes
-de série et de sous-série, puis par description, type de document et dates.
+de série et de sous-série, puis par position de l’objet dans le guide,
+description et dates. Les fiches sans objet suivent les fiches avec objet
+dans la même série ou sous-série.
 Le numéro de fiche identifie le dossier. Le numéro d’ordre correspond à
 sa position dans l’inventaire. La référence calculée apparaît sous le
 numéro de fiche et le compteur repart à 1 pour chaque série ou sous-série.
@@ -109,7 +111,7 @@ Le formulaire classique de l'administration reste disponible pour creer une
 fiche ponctuelle et corriger une fiche existante. La saisie en chaine reutilise
 la meme API et les memes validations, sans modifier la base de donnees.
 
-Dans l’administration, **Enregistrer** sauvegarde la fiche et revient à la liste des fiches. **Enregistrer et créer une nouvelle fiche** reprend la mission, le type de classement, la série et la sous-série après la sauvegarde. Le numéro de fiche et le numéro d’ordre augmentent chacun de 1 à partir des valeurs enregistrées. Saisir la description, le support et les dates disponibles.
+Dans l’administration, **Enregistrer** sauvegarde la fiche et revient à la liste des fiches. **Enregistrer et créer une nouvelle fiche** reprend la mission, le type de classement, la série, la sous-série et l’objet après la sauvegarde. Le numéro de fiche et le numéro d’ordre augmentent chacun de 1 à partir des valeurs enregistrées. Saisir la description et les dates disponibles.
 
 Si un champ obligatoire manque ou si les dates sont incohérentes, la fiche
 reste ouverte. Le serveur valide les dates aussi pour les requêtes API.
@@ -208,17 +210,18 @@ Pour charger un plan 1926 depuis un guide Word, fournir son chemin à la
 commande de mise à niveau après avoir arrêté l’application.
 
 ```powershell
-pnpm upgrade:classification-codes "C:\exemples\Guide 1926.docx"
+pnpm upgrade:classification-objects "C:\exemples\Guide 1926.docx"
 ```
 
 Dans le guide d’exercice, écrire par exemple « Série X – Fonds exemple »
 puis « Sous-Série 2X – Dossiers publics ». L’en-tête « Sous-Série X –
 Registres divers » crée une sous-série rattachée à X avec un code propre
 vide à la création. Une série peut être suivie directement de la suivante.
-Seuls ces en-têtes alimentent le vocabulaire.
-Les puces et les conseils de classement restent dans le document. L’import
-se déroule dans une transaction, réutilise les termes de même libellé et
-préserve leurs identifiants. Un conflit de code annule l’import.
+Sous un en-tête, ajouter des puces Word dans l’ordre souhaité. Chaque puce
+devient un objet du dernier en-tête et reçoit une position utilisable pour
+le tri. Les paragraphes ordinaires servent aux notes du guide. L’import
+se déroule dans une transaction, réutilise les termes et objets de même
+libellé et préserve leurs identifiants. Un conflit de code annule l’import.
 
 Dans Payload, le champ calculé `displayLabel` sert de titre dans les
 sélecteurs. Le code est unique par plan et par parent. Les étiquettes
