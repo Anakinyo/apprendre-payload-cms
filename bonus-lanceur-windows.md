@@ -55,6 +55,9 @@ Pour une mise à jour courante, enregistrer son travail puis cliquer sur
 version est disponible, elle prépare la compilation, arrête le serveur et
 vérifie la sauvegarde de la base et des pièces jointes dans le dossier configuré.
 Elle applique ensuite les migrations SQLite avant de relancer le serveur.
+Une version peut aussi livrer une mise à jour des données, par exemple pour
+compléter un catalogue de référence. Elle porte un numéro enregistré dans
+SQLite et s’exécute une seule fois par base.
 L’absence de dossier ou l’échec de la sauvegarde bloque la mise à jour.
 La page se recharge après le redémarrage et affiche la version installée.
 Internet est nécessaire
