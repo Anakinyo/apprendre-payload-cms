@@ -111,7 +111,11 @@ Le formulaire classique de l'administration reste disponible pour creer une
 fiche ponctuelle et corriger une fiche existante. La saisie en chaine reutilise
 la meme API et les memes validations, sans modifier la base de donnees.
 
-Dans l’administration, **Enregistrer** sauvegarde la fiche et revient à la liste des fiches. **Enregistrer et créer une nouvelle fiche** reprend la mission, le type de classement, la série, la sous-série et l’objet après la sauvegarde. Le numéro de fiche et le numéro d’ordre augmentent chacun de 1 à partir des valeurs enregistrées. Saisir la description et les dates disponibles.
+Dans l’administration, **Enregistrer** sauvegarde la fiche et revient à l’inventaire de sa mission. **Enregistrer et créer une nouvelle fiche** reprend la mission, le type de classement, la série, la sous-série et l’objet après la sauvegarde. Le numéro de fiche et le numéro d’ordre augmentent chacun de 1 à partir des valeurs enregistrées. Saisir la description et les dates disponibles.
+
+Dans l’inventaire, cliquer sur un en-tête trie les fiches de la mission
+avant de les répartir en pages. Cliquer de nouveau inverse le sens.
+**Revenir à l’ordre de classement** rétablit l’ordre enregistré.
 
 Si un champ obligatoire manque ou si les dates sont incohérentes, la fiche
 reste ouverte. Le serveur valide les dates aussi pour les requêtes API.
