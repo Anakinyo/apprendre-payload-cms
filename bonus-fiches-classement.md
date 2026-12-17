@@ -74,8 +74,9 @@ Les colonnes **Client** et **Mission** ouvrent directement les fiches liées,
 y compris lorsqu’elles sont sélectionnées dans la liste globale.
 
 **Réordonner les fiches** classe tout l’inventaire de la mission par codes
-de série et de sous-série, puis par position de l’objet dans le guide,
-description et dates. Les fiches sans objet suivent les fiches avec objet
+de série et de sous-série, puis par position de l’objet dans le guide.
+Au sein d’un même objet, les dates passent avant la description. Pour les
+fiches sans objet, la description passe avant les dates. Les fiches sans objet suivent les fiches avec objet
 dans la même série ou sous-série.
 Pendant la saisie, noter le numéro de fiche sur un post-it posé sur le
 dossier. Quand la saisie est terminée, cliquer sur **Réordonner les fiches**.
@@ -83,8 +84,11 @@ La cote calculée apparaît sous le numéro de fiche. Par exemple, la fiche 32
 peut recevoir la cote `2X1`. Retrouver le post-it 32, ranger le dossier à sa
 cote, puis retirer le post-it. Le numéro d’ordre indique la position dans
 l’inventaire. Après un ajout, relancer le réordonnancement pour attribuer
-les cotes manquantes. Les cotes déjà attribuées restent associées à leurs
-fiches.
+les cotes manquantes. Après une correction de description, de dates ou
+de classement, relancer le même bouton. Si le nouveau tri change des cotes,
+vérifier la liste des anciennes et nouvelles cotes puis confirmer.
+Le numéro de fiche reste la référence pour retrouver le dossier pendant
+son déplacement ou son réétiquetage.
 
 Dans **Administration → Fiches de classement**, la liste globale utilise
 aussi des colonnes plus étroites pour les numéros, le plan et les années.
@@ -187,8 +191,9 @@ Les fiches restent modifiables et supprimables par les utilisateurs connectes.
 **Exporter la liste au format Word** télécharge l’inventaire complet de
 la mission. Le document comprend un sommaire, une page par titre de série
 et les descriptions et dates par sous-série. Il utilise l’ordre automatique
-du classement et affiche les cotes attribuées. Si une fiche attend sa cote,
-relancer le réordonnancement avant de télécharger le document. Word permet
+du classement et affiche les cotes attribuées. Si une cote manque ou ne
+correspond plus au tri, réordonner les fiches et vérifier les changements
+proposés avant de télécharger le document. Word permet
 d’actualiser les numéros de page du sommaire.
 
 ## Installation et tests
