@@ -182,7 +182,10 @@ de leurs numeros. Le generateur convertit les millimetres en points PDF et
 place chaque etiquette a sa position sur une page A4.
 
 Les fiches restent modifiables et supprimables par les utilisateurs connectes.
-L'export de l'inventaire complet et la cotation detaillee restent a definir.
+**Exporter la liste au format Word** télécharge l’inventaire complet de
+la mission. Le document comprend un sommaire, une page par titre de série
+et les descriptions et dates par sous-série. Il utilise l’ordre automatique
+du classement. Word permet d’actualiser les numéros de page du sommaire.
 
 ## Installation et tests
 
