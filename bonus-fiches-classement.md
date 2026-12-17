@@ -77,12 +77,14 @@ y compris lorsqu’elles sont sélectionnées dans la liste globale.
 de série et de sous-série, puis par position de l’objet dans le guide,
 description et dates. Les fiches sans objet suivent les fiches avec objet
 dans la même série ou sous-série.
-Le numéro de fiche identifie le dossier. Le numéro d’ordre correspond à
-sa position dans l’inventaire. La référence calculée apparaît sous le
-numéro de fiche et le compteur repart à 1 pour chaque série ou sous-série.
-Par exemple, deux dossiers de la sous-série fictive 2X donnent `2X1` et
-`2X2`. Relancer le réordonnancement après des ajouts ou des modifications
-pour recalculer les références.
+Pendant la saisie, noter le numéro de fiche sur un post-it posé sur le
+dossier. Quand la saisie est terminée, cliquer sur **Réordonner les fiches**.
+La cote calculée apparaît sous le numéro de fiche. Par exemple, la fiche 32
+peut recevoir la cote `2X1`. Retrouver le post-it 32, ranger le dossier à sa
+cote, puis retirer le post-it. Le numéro d’ordre indique la position dans
+l’inventaire. Après un ajout, relancer le réordonnancement pour attribuer
+les cotes manquantes. Les cotes déjà attribuées restent associées à leurs
+fiches.
 
 Dans **Administration → Fiches de classement**, la liste globale utilise
 aussi des colonnes plus étroites pour les numéros, le plan et les années.
@@ -185,7 +187,9 @@ Les fiches restent modifiables et supprimables par les utilisateurs connectes.
 **Exporter la liste au format Word** télécharge l’inventaire complet de
 la mission. Le document comprend un sommaire, une page par titre de série
 et les descriptions et dates par sous-série. Il utilise l’ordre automatique
-du classement. Word permet d’actualiser les numéros de page du sommaire.
+du classement et affiche les cotes attribuées. Si une fiche attend sa cote,
+relancer le réordonnancement avant de télécharger le document. Word permet
+d’actualiser les numéros de page du sommaire.
 
 ## Installation et tests
 
