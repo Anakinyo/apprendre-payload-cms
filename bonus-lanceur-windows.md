@@ -51,8 +51,10 @@ un dossier synchronisé par Google Drive ou OneDrive, copier son chemin depuis
 l’Explorateur Windows. Le chemin est enregistré sur ce poste.
 
 Pour une mise à jour courante, enregistrer son travail puis cliquer sur
-**Mettre à jour**. L’application vérifie la branche suivie. Si une nouvelle
-version est disponible, elle prépare la compilation, arrête le serveur et
+**Vérifier la mise à jour**. L’application affiche les nouveautés et les
+éventuels fichiers requis. Renseigner leur chemin, puis choisir
+**Installer la version**. L’application vérifie les fichiers, prépare la
+compilation, arrête le serveur et
 vérifie la sauvegarde de la base et des pièces jointes dans le dossier configuré.
 Elle applique ensuite les migrations SQLite avant de relancer le serveur.
 Une version peut aussi livrer une mise à jour des données, par exemple pour
